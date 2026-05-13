@@ -1,0 +1,18 @@
+package strategy;
+
+import models.Restaurant;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+
+public class LowestPriceStrategy implements RestaurantSelectionStrategy {
+
+    @Override
+    public Optional<Restaurant> selectRestaurant(String itemName, List<Restaurant> candidates) {
+        return candidates.stream()
+                .filter(r -> r.hasItem(itemName) && r.getAvailableCapacity() > 0)
+                .min(Comparator.comparingDouble(r -> r.getPrice(itemName)));
+    }
+}
